@@ -1,15 +1,57 @@
-export type ThemeId = 'midnight' | 'slate' | 'parchment' | 'arctic'
+export type ThemeId = 'vericore' | 'vericore-light' | 'midnight' | 'slate'
 export type ColorMode = 'dark' | 'light'
 
 export interface Theme {
   id: ThemeId
   name: string
   mode: ColorMode
-  preview: string        // CSS color for the preview dot
+  preview: string
   vars: Record<string, string>
 }
 
 export const THEMES: Theme[] = [
+  {
+    // Vericore brand — deep forest black + teal (extracted from vericorecg.com)
+    id: 'vericore',
+    name: 'Vericore',
+    mode: 'dark',
+    preview: '#00e5a0',
+    vars: {
+      '--bg':        '#061510',
+      '--bg2':       '#0d1f18',
+      '--bg3':       '#152b21',
+      '--border':    'rgba(0,229,160,0.12)',
+      '--text':      '#d8ece3',
+      '--text2':     'rgba(216,236,227,0.6)',
+      '--text3':     'rgba(216,236,227,0.35)',
+      '--accent':    '#00e5a0',
+      '--accent-h':  '#00c98a',
+      '--accent-fg': '#061510',
+      '--card':      'rgba(13,31,24,0.85)',
+      '--input-bg':  '#061510',
+    },
+  },
+  {
+    // Vericore light — cream + sage
+    id: 'vericore-light',
+    name: 'Vericore Light',
+    mode: 'light',
+    preview: '#00c98a',
+    vars: {
+      '--bg':        '#f2f9f6',
+      '--bg2':       '#ffffff',
+      '--bg3':       '#e4f2eb',
+      '--border':    'rgba(0,0,0,0.1)',
+      '--text':      '#061510',
+      '--text2':     'rgba(6,21,16,0.6)',
+      '--text3':     'rgba(6,21,16,0.4)',
+      '--accent':    '#00a870',
+      '--accent-h':  '#008f5e',
+      '--accent-fg': '#ffffff',
+      '--card':      'rgba(255,255,255,0.95)',
+      '--input-bg':  '#ffffff',
+    },
+  },
   {
     id: 'midnight',
     name: 'Midnight',
@@ -48,46 +90,6 @@ export const THEMES: Theme[] = [
       '--accent-fg': '#ffffff',
       '--card':      'rgba(22,27,34,0.9)',
       '--input-bg':  '#0d1117',
-    },
-  },
-  {
-    id: 'parchment',
-    name: 'Parchment',
-    mode: 'light',
-    preview: '#4f46e5',
-    vars: {
-      '--bg':        '#f5f3ef',
-      '--bg2':       '#ffffff',
-      '--bg3':       '#f0ede8',
-      '--border':    'rgba(0,0,0,0.1)',
-      '--text':      '#1c1917',
-      '--text2':     'rgba(28,25,23,0.6)',
-      '--text3':     'rgba(28,25,23,0.4)',
-      '--accent':    '#4f46e5',
-      '--accent-h':  '#4338ca',
-      '--accent-fg': '#ffffff',
-      '--card':      'rgba(255,255,255,0.9)',
-      '--input-bg':  '#ffffff',
-    },
-  },
-  {
-    id: 'arctic',
-    name: 'Arctic',
-    mode: 'light',
-    preview: '#0891b2',
-    vars: {
-      '--bg':        '#f0f7ff',
-      '--bg2':       '#ffffff',
-      '--bg3':       '#e0f2fe',
-      '--border':    'rgba(0,0,0,0.1)',
-      '--text':      '#0c1a2e',
-      '--text2':     'rgba(12,26,46,0.6)',
-      '--text3':     'rgba(12,26,46,0.4)',
-      '--accent':    '#0891b2',
-      '--accent-h':  '#0e7490',
-      '--accent-fg': '#ffffff',
-      '--card':      'rgba(255,255,255,0.95)',
-      '--input-bg':  '#ffffff',
     },
   },
 ]

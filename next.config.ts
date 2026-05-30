@@ -37,4 +37,14 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withNextIntl(nextConfig);
+const configWithImages: NextConfig = {
+  ...nextConfig,
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'www.vericorecg.com' },
+      { protocol: 'https', hostname: '*.supabase.co' },
+    ],
+  },
+}
+
+export default withNextIntl(configWithImages);

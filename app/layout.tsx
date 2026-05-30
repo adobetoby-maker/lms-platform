@@ -61,7 +61,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = cookieStore.get('locale')?.value ?? 'en'
   const validLocale = ['en', 'es'].includes(locale) ? locale : 'en'
 
-  const themeId = cookieStore.get('lms-theme')?.value ?? 'midnight'
+  const themeId = cookieStore.get('lms-theme')?.value ?? 'vericore'
   const theme = THEMES.find(t => t.id === themeId) ?? THEMES[0]
   const isLight = theme.mode === 'light'
   const cssVars = themeVarsCss(theme.id)

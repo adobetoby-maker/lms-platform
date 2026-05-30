@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import Image from 'next/image'
 import { createBrowserClient } from '@supabase/ssr'
 import { useRouter } from 'next/navigation'
-import { Loader2, BookOpen, Eye, EyeOff } from 'lucide-react'
+import { Loader2, Eye, EyeOff } from 'lucide-react'
 import { useTheme } from '@/components/ThemeProvider'
 import { THEMES, type ThemeId } from '@/lib/themes'
 import { ScoreSheet } from '@/components/ScoreSheet'
+import brand from '@/lib/brand'
 import type { Messages } from '@/lib/i18n/translations'
 import { t } from '@/lib/i18n/translations'
 
@@ -15,6 +17,8 @@ interface Props {
   locale: 'en' | 'es'
 }
 
+// Demo credentials only available when NEXT_PUBLIC_ENABLE_DEMO=true — never set this in production client deployments
+const ENABLE_DEMO  = process.env.NEXT_PUBLIC_ENABLE_DEMO === 'true'
 const DEMO_LEARNER = { email: 'learner@demo.com', password: 'Learner123!' }
 const DEMO_ADMIN   = { email: 'admin@demo.com',   password: 'Admin123!' }
 
@@ -34,28 +38,18 @@ export default function LoginClient({ messages, locale }: Props) {
 
   async function signIn(e?: React.FormEvent) {
     e?.preventDefault()
-    setLoading(true)
-    setError('')
+    setLoading(true); setError('')
     const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) {
-      setError(t(messages, 'login.error_invalid'))
-      setLoading(false)
-      return
-    }
-    router.push('/dashboard')
-    router.refresh()
+    if (error) { setError(t(messages, 'login.error_invalid')); setLoading(false); return }
+    router.push('/dashboard'); router.refresh()
   }
 
   async function fillDemo(type: 'learner' | 'admin') {
     const creds = type === 'admin' ? DEMO_ADMIN : DEMO_LEARNER
-    setEmail(creds.email)
-    setPassword(creds.password)
-    setLoading(true)
-    setError('')
+    setLoading(true); setError('')
     const { error } = await supabase.auth.signInWithPassword(creds)
     if (error) { setError(error.message); setLoading(false); return }
-    router.push('/dashboard')
-    router.refresh()
+    router.push('/dashboard'); router.refresh()
   }
 
   function toggleLocale() {
@@ -68,24 +62,38 @@ export default function LoginClient({ messages, locale }: Props) {
     <div className="min-h-screen flex items-center justify-center p-4" style={{ background: 'var(--bg)' }}>
       <div className="w-full max-w-md">
 
-        {/* Logo */}
+        {/* Brand logo */}
         <div className="flex flex-col items-center mb-8">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-               style={{ background: 'var(--accent)' }}>
-            <BookOpen className="w-7 h-7" style={{ color: 'var(--accent-fg)' }} />
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text)' }}>
-            {t(messages, 'app.name')}
+          {brand.logoPath.endsWith('.svg') || brand.logoPath.startsWith('http') ? (
+            <Image
+              src={brand.logoPath}
+              alt={brand.logoAlt}
+              width={180}
+              height={52}
+              className="mb-4"
+              style={{ filter: themeId === 'vericore' ? 'brightness(1)' : 'none' }}
+              priority
+            />
+          ) : (
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
+                 style={{ background: 'var(--accent)' }}>
+              <span className="text-xl font-bold" style={{ color: 'var(--accent-fg)' }}>
+                {brand.name[0]}
+              </span>
+            </div>
+          )}
+          <h1 className="text-xl font-bold tracking-tight text-center" style={{ color: 'var(--text)' }}>
+            {brand.name}
           </h1>
-          <p className="text-sm mt-1" style={{ color: 'var(--text2)' }}>
-            {t(messages, 'login.subtitle')}
+          <p className="text-xs mt-1 text-center max-w-xs leading-relaxed" style={{ color: 'var(--text2)' }}>
+            {brand.tagline}
           </p>
         </div>
 
         {/* Card */}
         <div className="rounded-2xl p-8 shadow-2xl card-theme">
 
-          {/* Top row: theme swatches + lang toggle */}
+          {/* Theme swatches + lang toggle */}
           <div className="flex items-center justify-between mb-7">
             <div className="flex items-center gap-2">
               {THEMES.map(theme => (
@@ -119,10 +127,8 @@ export default function LoginClient({ messages, locale }: Props) {
                 {t(messages, 'login.email')}
               </label>
               <input
-                type="email"
-                required
-                value={email}
-                onChange={e => setEmail(e.target.value)}
+                type="email" required
+                value={email} onChange={e => setEmail(e.target.value)}
                 placeholder={t(messages, 'login.email_placeholder')}
                 className="input-theme w-full rounded-xl px-4 py-3 text-sm"
               />
@@ -134,61 +140,52 @@ export default function LoginClient({ messages, locale }: Props) {
               </label>
               <div className="relative">
                 <input
-                  type={showPwd ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  type={showPwd ? 'text' : 'password'} required
+                  value={password} onChange={e => setPassword(e.target.value)}
                   className="input-theme w-full rounded-xl px-4 py-3 text-sm pr-11"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPwd(p => !p)}
+                <button type="button" onClick={() => setShowPwd(p => !p)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
-                  style={{ color: 'var(--text3)' }}
-                >
+                  style={{ color: 'var(--text3)' }}>
                   {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
             {error && (
-              <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+              <p className="text-sm bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2" style={{ color: '#f87171' }}>
                 {error}
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
+            <button type="submit" disabled={loading}
               className="w-full rounded-xl px-4 py-3 text-sm font-semibold cursor-pointer transition-all disabled:opacity-60"
-              style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}
-            >
+              style={{ background: 'var(--accent)', color: 'var(--accent-fg)' }}>
               {loading
-                ? <span className="flex items-center justify-center gap-2"><Loader2 className="w-4 h-4 animate-spin" />{t(messages, 'login.signing_in')}</span>
-                : t(messages, 'login.sign_in')
-              }
+                ? <span className="flex items-center justify-center gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin" />{t(messages, 'login.signing_in')}
+                  </span>
+                : t(messages, 'login.sign_in')}
             </button>
           </form>
 
-          {/* Demo buttons */}
-          <div className="mt-6 pt-5" style={{ borderTop: '1px solid var(--border)' }}>
-            <p className="text-xs text-center mb-3" style={{ color: 'var(--text3)' }}>
-              {t(messages, 'login.demo_access')}
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {(['learner', 'admin'] as const).map(type => (
-                <button
-                  key={type}
-                  onClick={() => fillDemo(type)}
-                  disabled={loading}
-                  className="rounded-xl px-4 py-2.5 text-sm font-medium cursor-pointer transition-all disabled:opacity-60"
-                  style={{ background: 'var(--bg3)', color: 'var(--text2)', border: '1px solid var(--border)' }}
-                >
-                  {t(messages, `login.${type}_demo`)}
-                </button>
-              ))}
+          {/* Demo buttons — only shown when NEXT_PUBLIC_ENABLE_DEMO=true */}
+          {ENABLE_DEMO && (
+            <div className="mt-6 pt-5" style={{ borderTop: '1px solid var(--border)' }}>
+              <p className="text-xs text-center mb-3" style={{ color: 'var(--text3)' }}>
+                {t(messages, 'login.demo_access')}
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {(['learner', 'admin'] as const).map(type => (
+                  <button key={type} onClick={() => fillDemo(type)} disabled={loading}
+                    className="rounded-xl px-4 py-2.5 text-sm font-medium cursor-pointer transition-all disabled:opacity-60"
+                    style={{ background: 'var(--bg3)', color: 'var(--text2)', border: '1px solid var(--border)' }}>
+                    {t(messages, `login.${type}_demo`)}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <p className="text-xs text-center mt-5" style={{ color: 'var(--text3)' }}>
             {t(messages, 'login.no_account')}
