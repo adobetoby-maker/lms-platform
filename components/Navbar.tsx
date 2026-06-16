@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
-import { GraduationCap, LayoutDashboard, Settings, ShieldCheck, Users } from 'lucide-react'
+import { LayoutDashboard, Settings, ShieldCheck, Users } from 'lucide-react'
 import SignOutButton from './SignOutButton'
+import brand from '@/lib/brand'
 
 export default async function Navbar() {
   const supabase = await createClient()
@@ -31,12 +33,26 @@ export default async function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
+          {/* Brand logo */}
           <Link href={profile?.is_admin ? '/admin' : '/dashboard'} className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center transition-opacity group-hover:opacity-80"
-                 style={{ background: 'var(--accent)' }}>
-              <GraduationCap className="w-5 h-5" style={{ color: 'var(--accent-fg)' }} />
-            </div>
-            <span className="font-bold text-lg" style={{ color: 'var(--text)' }}>LMS</span>
+            {brand.logoPath.endsWith('.svg') || brand.logoPath.startsWith('http') ? (
+              <Image
+                src={brand.logoPath}
+                alt={brand.logoAlt}
+                width={120}
+                height={32}
+                className="transition-opacity group-hover:opacity-80"
+                style={{ objectFit: 'contain', objectPosition: 'left' }}
+              />
+            ) : (
+              <>
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center transition-opacity group-hover:opacity-80"
+                     style={{ background: 'var(--accent)' }}>
+                  <span className="text-sm font-bold" style={{ color: 'var(--accent-fg)' }}>{brand.name[0]}</span>
+                </div>
+                <span className="font-bold text-lg" style={{ color: 'var(--text)' }}>{brand.name}</span>
+              </>
+            )}
           </Link>
 
           <nav className="hidden sm:flex items-center gap-1">

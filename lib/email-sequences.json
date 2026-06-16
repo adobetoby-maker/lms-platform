@@ -1,0 +1,50 @@
+{
+  "enrollment": {
+    "day0": {
+      "subject": "Your {{courseName}} Course is Ready — Start Today",
+      "preview": "Compliance training assigned to your account",
+      "body": "Hello {{firstName}},\n\nYou have been enrolled in {{courseName}}, an essential compliance course for maintaining our organization's regulatory standards.\n\nThis course covers key regulatory requirements and is required for your role. You'll gain practical knowledge that directly applies to your day-to-day responsibilities.\n\n**Course Details:**\n- Due Date: {{dueDate}}\n- Access: Anytime, from any device\n\nYour compliance matters. Get started today.",
+      "cta": "Start Course Now"
+    },
+    "day3": {
+      "subject": "Heads Up: {{courseName}} is Waiting for You",
+      "preview": "You have time — let's get this done",
+      "body": "Hi {{firstName}},\n\nWe noticed you haven't started {{courseName}} yet. You have {{daysRemaining}} days to complete it before the {{dueDate}} deadline.\n\nThe course is designed to be flexible — you can pause and resume whenever it fits your schedule.\n\nStay compliant. Stay protected.",
+      "cta": "Begin Now"
+    },
+    "day7": {
+      "subject": "Action Required: Complete {{courseName}} by {{dueDate}}",
+      "preview": "One week left — don't miss your deadline",
+      "body": "Hi {{firstName}},\n\nYour {{courseName}} course is due in one week. This training is mandatory for regulatory compliance.\n\nMost employees complete this course in a single sitting. Start today — you have until {{dueDate}}.\n\nIf you're experiencing any barriers, please reach out immediately.",
+      "cta": "Complete Course"
+    }
+  },
+  "overdue": {
+    "learner": {
+      "subject": "{{courseName}} is NOW OVERDUE — Immediate Completion Required",
+      "preview": "Non-compliant status: action required today",
+      "body": "{{firstName}},\n\nYour {{courseName}} course is OVERDUE as of {{overdueDate}}.\n\nThis is a compliance violation. You must complete this course immediately.\n\nOverdue status may result in account restrictions and escalation to leadership.",
+      "cta": "Complete Immediately"
+    },
+    "manager": {
+      "subject": "⚠️ Compliance Alert: {{learnerName}} — {{courseName}} Overdue",
+      "preview": "Employee training compliance issue requiring action",
+      "body": "Hello {{managerName}},\n\n**Employee:** {{learnerName}}\n**Course:** {{courseName}}\n**Due Date:** {{dueDate}}\n**Status:** OVERDUE ({{daysOverdue}} days)\n**Completion:** {{percentComplete}}%\n\nPlease contact {{learnerName}} to ensure this course is finished within 48 hours.",
+      "cta": "View Dashboard"
+    }
+  },
+  "completion": {
+    "learner": {
+      "subject": "Congratulations! You've Completed {{courseName}}",
+      "preview": "Your certificate is ready to download",
+      "body": "Congratulations, {{firstName}}!\n\nYou have successfully completed {{courseName}} and passed the course assessment.\n\nYour completion certificate is ready to download from your dashboard. Thank you for staying compliant.",
+      "cta": "Download Certificate"
+    },
+    "manager": {
+      "subject": "Compliance Report: {{learnerName}} — {{courseName}} Complete ✓",
+      "preview": "Team member training completed successfully",
+      "body": "Hello {{managerName}},\n\n**Employee:** {{learnerName}}\n**Course:** {{courseName}}\n**Completed:** {{completionDate}}\n**Score:** {{scorePercentage}}%\n**Status:** COMPLIANT ✓\n\nView full team compliance metrics on your dashboard.",
+      "cta": "View Team Dashboard"
+    }
+  }
+}
